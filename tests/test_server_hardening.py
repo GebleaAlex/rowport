@@ -336,3 +336,10 @@ def test_removing_rows_over_http_answers_and_is_audited(tmp_path: Path, schema: 
     rest = client.post(f"/v1/sessions/{sid}/delete-rows", json={"invalid": True}, headers=browser)
     assert rest.status_code == 200 and rest.json()["removed"] == 1 and rest.json()["counts"]["rows"] == 0
     assert (tmp_path / "audit.log").read_text().count('"action": "delete_rows"') == 2
+
+
+def test_a_schema_directory_that_is_not_there_stops_the_server_from_starting(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match=r"ROWPORT_SCHEMA_DIR is .* not a directory"):
+        ServerConfig.from_env({"ROWPORT_SCHEMA_DIR": str(tmp_path / "schemas-with-a-typo"), "ROWPORT_DEMO": "1"})
+    (tmp_path / "schemas").mkdir()
+    assert ServerConfig.from_env({"ROWPORT_SCHEMA_DIR": str(tmp_path / "schemas"), "ROWPORT_DEMO": "1"}).schemas == {}

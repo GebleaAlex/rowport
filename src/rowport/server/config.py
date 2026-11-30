@@ -82,6 +82,9 @@ class ServerConfig:
         schemas: dict[str, Schema] = {}
         schema_dir = e.get("ROWPORT_SCHEMA_DIR")
         if schema_dir:
+            # a mistyped path would otherwise start a server that knows no imports and says nothing
+            if not Path(schema_dir).is_dir():
+                raise ValueError(f"ROWPORT_SCHEMA_DIR is {schema_dir!r}, which is not a directory")
             for path in sorted(Path(schema_dir).glob("*.json")):
                 loaded = Schema.load(path)
                 schemas[loaded.name or path.stem] = loaded
