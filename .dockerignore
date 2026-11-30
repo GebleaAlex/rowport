@@ -1,0 +1,10 @@
+.git
+.venv
+**/node_modules
+**/__pycache__
+web/dist
+src/rowport/server/static
+rowport-data
+tests
+benchmarks
+docs

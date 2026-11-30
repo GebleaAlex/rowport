@@ -1,0 +1,60 @@
+{
+  "name": "rowport",
+  "version": "0.1.0",
+  "description": "Spreadsheet import widget for rowport: upload, match columns, review and fix, import.",
+  "license": "MIT",
+  "author": "Alex Geblea",
+  "homepage": "https://github.com/GebleaAlex/rowport#the-widget",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GebleaAlex/rowport.git",
+    "directory": "web"
+  },
+  "bugs": "https://github.com/GebleaAlex/rowport/issues",
+  "keywords": ["csv", "excel", "import", "importer", "spreadsheet", "data-validation", "react", "web-component"],
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/rowport.js",
+  "module": "./dist/rowport.js",
+  "types": "./dist/types/index.d.ts",
+  "style": "./dist/rowport.css",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/rowport.js",
+      "default": "./dist/rowport.js"
+    },
+    "./rowport.css": "./dist/rowport.css",
+    "./element": {
+      "types": "./dist/types/element.d.ts",
+      "default": "./dist/rowport.element.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "./dist/rowport.element.js"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build && vite build --config vite.element.config.ts && tsc -p tsconfig.build.json && node scripts/copy-static.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

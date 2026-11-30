@@ -1,0 +1,39 @@
+name: Something is wrong
+description: A file read the wrong way, a wrong or missing issue, an error, a crash.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: A small file and schema that show it
+      description: >
+        A few rows are enough. Remove anything private first: replace names and numbers, keep the
+        shape (the delimiter, the date and number formats, the odd row).
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: rowport, Python, Polars, and the operating system. For the widget, the browser.
+      placeholder: rowport 0.1.0, Python 3.13, Polars 2.2, Ubuntu 24.04
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Where
+      options:
+        - Engine (Python library, rowport check)
+        - Server (HTTP API)
+        - Widget
+        - Not sure
+    validations:
+      required: true

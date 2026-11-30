@@ -1,0 +1,6 @@
+# One line ending everywhere, so a checkout on Windows gives the same bytes as on Linux:
+# the tests read the example files, and the formatter checks the sources.
+* text=auto eol=lf
+*.png binary
+*.xlsx binary
+*.parquet binary

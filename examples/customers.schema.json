@@ -1,0 +1,86 @@
+{
+  "name": "customers",
+  "fields": [
+    {
+      "key": "name",
+      "type": "string",
+      "label": "Full name",
+      "required": true,
+      "example": "Ana Pop"
+    },
+    {
+      "key": "email",
+      "type": "email",
+      "label": "E-mail",
+      "required": true,
+      "unique": true,
+      "aliases": [
+        "mail"
+      ]
+    },
+    {
+      "key": "country",
+      "type": "choice",
+      "label": "Country",
+      "choices": [
+        {
+          "value": "RO",
+          "label": "Romania",
+          "aliases": [
+            "România"
+          ]
+        },
+        {
+          "value": "DE",
+          "label": "Germany",
+          "aliases": [
+            "Deutschland"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "signup",
+      "type": "date",
+      "label": "Signup date",
+      "example": "31/12/2024"
+    },
+    {
+      "key": "amount",
+      "type": "decimal",
+      "label": "Amount",
+      "aliases": [
+        "amount ron"
+      ],
+      "scale": 2
+    },
+    {
+      "key": "active",
+      "type": "boolean",
+      "label": "Active"
+    },
+    {
+      "key": "seats",
+      "type": "integer",
+      "label": "Seats",
+      "minimum": 1,
+      "maximum": 4
+    },
+    {
+      "key": "end",
+      "type": "date",
+      "label": "End date",
+      "aliases": [
+        "end"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "type": "compare",
+      "left": "end",
+      "op": ">=",
+      "right": "signup"
+    }
+  ]
+}

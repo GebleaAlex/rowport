@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+node_modules/
+web/dist/
+# the widget build, copied here by `npm run build` in web/ and packed into the wheel
+src/rowport/server/static/
+rowport-data/
+.DS_Store

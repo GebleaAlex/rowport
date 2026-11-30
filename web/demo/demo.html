@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rowport demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: #f3f4f7;
+        --ink: #1b2130;
+        --soft: #5b6676;
+        --line: #d5dae3;
+        --card: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --page: #0e1014;
+          --ink: #e7eaf0;
+          --soft: #9aa4b2;
+          --line: #323946;
+          --card: #15181e;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --page: #0e1014;
+        --ink: #e7eaf0;
+        --soft: #9aa4b2;
+        --line: #323946;
+        --card: #15181e;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      }
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        flex: 1 1 220px;
+        margin: 0;
+        font-size: 20px;
+      }
+      h1 small {
+        display: block;
+        color: var(--soft);
+        font-size: 13px;
+        font-weight: 400;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      fieldset {
+        display: inline-flex;
+        margin: 0;
+        padding: 2px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+      }
+      legend {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      button {
+        min-height: 32px;
+        padding: 4px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+        color: inherit;
+        font: inherit;
+        font-weight: 550;
+        cursor: pointer;
+      }
+      fieldset button {
+        min-height: 28px;
+        border-color: transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--soft);
+      }
+      fieldset button[aria-pressed="true"] {
+        background: var(--page);
+        color: var(--ink);
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      button:focus-visible {
+        outline: 2px solid #2456d6;
+        outline-offset: 2px;
+      }
+      #result,
+      #problem {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+      }
+      #result pre {
+        margin: 6px 0 0;
+        overflow: auto;
+        font: 13px/1.5 ui-monospace, Consolas, monospace;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          rowport demo
+          <small>Importing into the “customers” schema. Try examples/customers-messy.csv.</small>
+        </h1>
+        <div class="controls">
+          <fieldset id="locale">
+            <legend>Language</legend>
+            <button type="button" data-value="en">English</button>
+            <button type="button" data-value="ro">Română</button>
+          </fieldset>
+          <fieldset id="theme">
+            <legend>Theme</legend>
+            <button type="button" data-value="auto">Auto</button>
+            <button type="button" data-value="light">Light</button>
+            <button type="button" data-value="dark">Dark</button>
+          </fieldset>
+          <button type="button" id="restart">Start over</button>
+        </div>
+      </header>
+
+      <rowport-importer id="importer"></rowport-importer>
+
+      <p id="problem" role="alert" hidden></p>
+      <section id="result" aria-live="polite" hidden>
+        <strong>rowport:complete</strong>
+        <pre id="detail"></pre>
+      </section>
+    </main>
+
+    <script src="/widget/rowport.element.js"></script>
+    <script>
+      (function () {
+        var KEY = "rowport-demo";
+        var importer = document.getElementById("importer");
+        var result = document.getElementById("result");
+        var problem = document.getElementById("problem");
+        var saved = {};
+        try {
+          saved = JSON.parse(sessionStorage.getItem(KEY) || "{}");
+        } catch (e) {}
+
+        function remember() {
+          try {
+            sessionStorage.setItem(KEY, JSON.stringify(saved));
+          } catch (e) {}
+        }
+
+        function choice(id, attribute, fallback) {
+          var buttons = document.querySelectorAll("#" + id + " button");
+          function apply(value) {
+            saved[attribute] = value;
+            importer.setAttribute(attribute, value);
+            if (attribute === "theme") document.documentElement.dataset.theme = value;
+            if (attribute === "locale") document.documentElement.lang = value;
+            buttons.forEach(function (button) {
+              button.setAttribute("aria-pressed", String(button.dataset.value === value));
+            });
+            remember();
+          }
+          buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+              apply(button.dataset.value);
+            });
+          });
+          apply(saved[attribute] || fallback);
+        }
+
+        function mount(session) {
+          importer.setAttribute("api-url", location.origin);
+          // as a property the token stays in memory; as an attribute it would sit in the DOM
+          importer.token = session.token;
+          importer.setAttribute("session-id", session.id);
+        }
+
+        // In a real application your backend makes this call with its API key and hands the
+        // session id and token to the page. The demo server needs no key. The demo keeps the
+        // session in sessionStorage (this tab only) so that a reload continues the import; a real
+        // page would ask its own backend for the session again instead of storing the token.
+        function start() {
+          result.hidden = true;
+          problem.hidden = true;
+          return fetch("/v1/sessions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ schema_name: "customers" }),
+          })
+            .then(function (response) {
+              return response.json().then(function (body) {
+                if (!response.ok) throw new Error((body.error && body.error.message) || "HTTP " + response.status);
+                return body;
+              });
+            })
+            .then(function (session) {
+              saved.session = { id: session.id, token: session.token };
+              remember();
+              mount(saved.session);
+            })
+            .catch(function (error) {
+              problem.textContent = "Could not start an import: " + error.message;
+              problem.hidden = false;
+            });
+        }
+
+        importer.addEventListener("rowport:complete", function (event) {
+          document.getElementById("detail").textContent = JSON.stringify(event.detail, null, 2);
+          result.hidden = false;
+        });
+        importer.addEventListener("rowport:cancel", start);
+        // the remembered session expired or was deleted: forget it and begin a new one, once
+        var renewed = false;
+        importer.addEventListener("rowport:error", function (event) {
+          var code = event.detail && event.detail.code;
+          if (renewed || (code !== "unauthorized" && code !== "forbidden" && code !== "not_found")) return;
+          renewed = true;
+          delete saved.session;
+          remember();
+          start();
+        });
+        document.getElementById("restart").addEventListener("click", start);
+
+        choice("locale", "locale", "en");
+        choice("theme", "theme", "auto");
+        // a reload continues the import where it was
+        if (saved.session && saved.session.id) mount(saved.session);
+        else start();
+      })();
+    </script>
+  </body>
+</html>
