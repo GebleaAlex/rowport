@@ -132,7 +132,12 @@ def state_file(tmp_path: Path, sid: str) -> str:
     return str(json.loads((tmp_path / "sessions" / sid / "meta.json").read_text(encoding="utf-8"))["file"]["stored"])
 
 
-def test_two_uploads_at_once_both_get_an_answer_and_one_file_remains(tmp_path: Path, schema: Schema) -> None:
+def test_two_uploads_at_once_both_get_an_answer_and_one_file_remains(
+    tmp_path: Path, schema: Schema, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # a clock that does not move: Windows before Python 3.13 reads the same time for 15 ms on end,
+    # and two uploads once shared a scratch file named after it
+    monkeypatch.setattr(time, "time_ns", lambda: 1_796_000_000_000_000_000)
     client = make(tmp_path, schema)
     for _ in range(4):
         sid, browser = start(client)

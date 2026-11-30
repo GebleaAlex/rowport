@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import json
 import logging
+import secrets
 import threading
 import time
 from collections.abc import Awaitable, Callable, Iterator, MutableMapping
@@ -372,7 +373,8 @@ def create_app(config: ServerConfig | None = None) -> FastAPI:
         version: int | None = None,
     ) -> dict[str, Any]:
         """Step 1: attach the file. The answer includes the detected header row and a suggested mapping."""
-        scratch = session.directory / f"upload-{time.time_ns()}.tmp"
+        # a random name, not the clock: on some systems two uploads in the same 15 ms read the same time
+        scratch = session.directory / f"upload-{secrets.token_hex(8)}.tmp"
         size = 0
         try:
             with scratch.open("wb") as out:
