@@ -1,12 +1,12 @@
 # The widget is built first, then packed into the Python image next to the server.
-FROM node:22-alpine AS web
+FROM node:26-alpine AS web
 WORKDIR /app
 COPY web/package.json web/package-lock.json web/
 RUN cd web && npm ci
 COPY web web
 RUN mkdir -p src/rowport/server && cd web && npm run build
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROWPORT_DATA_DIR=/data
 WORKDIR /app
 COPY pyproject.toml README.md LICENSE ./
