@@ -43,8 +43,8 @@ Open <http://127.0.0.1:8787> and drop in a file. `--demo` needs no API key and i
 laptop only. The repository has an example schema and a deliberately messy file to try:
 [`examples/`](https://github.com/GebleaAlex/rowport/tree/main/examples).
 
-Before the first release is on PyPI, run it from a checkout: either the steps under
-[Development](#development), or `docker build -t rowport . && docker run -p 8787:8787 -e ROWPORT_DEMO=1 rowport`.
+Or with Docker, from a checkout:
+`docker build -t rowport . && docker run -p 8787:8787 -e ROWPORT_DEMO=1 rowport`.
 
 ## The engine
 
