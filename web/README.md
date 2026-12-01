@@ -1,6 +1,6 @@
 # rowport (browser widget)
 
-The import widget for a [rowport](../README.md) server: upload a CSV or Excel file, match its
+The import widget for a [rowport](https://github.com/GebleaAlex/rowport#readme) server: upload a CSV or Excel file, match its
 columns to your fields, review and fix bad cells, import. The server does the parsing and
 validation; the widget is the four screens in front of it. English and Romanian.
 

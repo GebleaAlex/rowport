@@ -50,7 +50,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build && vite build --config vite.element.config.ts && tsc -p tsconfig.build.json && node scripts/copy-static.mjs"
+    "build": "vite build && vite build --config vite.element.config.ts && tsc -p tsconfig.build.json && node scripts/copy-static.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {
     "react": ">=18",

@@ -1,14 +1,14 @@
 # rowport
 
 [![CI](https://github.com/GebleaAlex/rowport/actions/workflows/ci.yml/badge.svg)](https://github.com/GebleaAlex/rowport/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/GebleaAlex/rowport/blob/main/LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
 **Spreadsheet imports for your product.** Your users upload a CSV or Excel file; rowport matches its
 columns to your fields, shows every cell that is wrong and why, lets them fix it in place, and hands
 your application clean, typed rows.
 
-![The review step: issues grouped on the left, the grid with bad cells marked on the right](docs/review.png)
+![The review step: issues grouped on the left, the grid with bad cells marked on the right](https://raw.githubusercontent.com/GebleaAlex/rowport/main/docs/review.png)
 
 It comes in three layers, and you can stop at any of them:
 
@@ -41,7 +41,7 @@ rowport serve --demo --schema customers.schema.json
 
 Open <http://127.0.0.1:8787> and drop in a file. `--demo` needs no API key and is meant for your
 laptop only. The repository has an example schema and a deliberately messy file to try:
-[`examples/`](examples).
+[`examples/`](https://github.com/GebleaAlex/rowport/tree/main/examples).
 
 Before the first release is on PyPI, run it from a checkout: either the steps under
 [Development](#development), or `docker build -t rowport . && docker run -p 8787:8787 -e ROWPORT_DEMO=1 rowport`.
@@ -159,7 +159,7 @@ curl -X POST $ROWPORT/v1/sessions -H "Authorization: Bearer $KEY" \
 curl "$ROWPORT/v1/sessions/$ID/result?format=jsonl" -H "Authorization: Bearer $KEY"
 ```
 
-Every call, its answer and every error code are in [docs/api.md](docs/api.md). A running server
+Every call, its answer and every error code are in [docs/api.md](https://github.com/GebleaAlex/rowport/blob/main/docs/api.md). A running server
 also describes its requests at `/docs` and `/openapi.json`.
 
 **Getting the rows.** Pick what suits your stack:
@@ -222,11 +222,11 @@ Anything else (Vue, Angular, a Django template): one script, one element.
 It walks the user through **Upload → Match columns → Review → Done**, in English or Romanian, light
 or dark, and themes with CSS variables (`--rp-accent`, `--rp-radius`, …). The grid loads rows on
 demand, so it stays responsive on a million-row file. A page reload resumes where the user was.
-Details: [`web/README.md`](web/README.md).
+Details: [`web/README.md`](https://github.com/GebleaAlex/rowport/blob/main/web/README.md).
 
 | | |
 | --- | --- |
-| ![Matching columns to fields, with confidence and sample values](docs/match.png) | ![Dark theme, Romanian](docs/review-dark-ro.png) |
+| ![Matching columns to fields, with confidence and sample values](https://raw.githubusercontent.com/GebleaAlex/rowport/main/docs/match.png) | ![Dark theme, Romanian](https://raw.githubusercontent.com/GebleaAlex/rowport/main/docs/review-dark-ro.png) |
 
 ## Built to run in production
 
@@ -256,8 +256,8 @@ Details: [`web/README.md`](web/README.md).
   session store and the HTTP API, which passes on both the oldest and the newest supported
   dependencies. The examples in this README are run by that suite.
 
-Settings, sizing and a go-live checklist: [docs/configuration.md](docs/configuration.md).
-What it defends against, and what is left to you: [SECURITY.md](SECURITY.md).
+Settings, sizing and a go-live checklist: [docs/configuration.md](https://github.com/GebleaAlex/rowport/blob/main/docs/configuration.md).
+What it defends against, and what is left to you: [SECURITY.md](https://github.com/GebleaAlex/rowport/blob/main/SECURITY.md).
 
 ## Speed
 
@@ -303,4 +303,4 @@ cd web && npm install && npm run build             # builds the widget and copie
 python examples/make_samples.py                    # regenerate the example schema and file
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [MIT License](LICENSE).
+See [CONTRIBUTING.md](https://github.com/GebleaAlex/rowport/blob/main/CONTRIBUTING.md). Licensed under the [MIT License](https://github.com/GebleaAlex/rowport/blob/main/LICENSE).
